@@ -34,6 +34,21 @@ public class MyArrayList<T> implements Iterable<T> {
         data[size] = element;
         size++;
     }
+    
+    public void add(T element, int index) {
+    	if(index < 0 || index > size) {
+    		throw new IndexOutOfBoundsException("Index: " + index + " Size: " + size);
+    	}
+    	if(size >= THRESHOLD) {
+            resize();
+        }
+    	for(int i = size; i > index; i--) {		// starting moving elements from back.
+    		data[i] = data[i-1];
+    	}
+    	data[index] = element;
+    	size++;
+    	
+    }
 
     /***
      * Resize the internal data array if threshold is reached.

@@ -58,6 +58,25 @@ public class MySingleLinkedList<T> implements Iterable<T> {
         }
         return null;
     }
+    
+    
+    public void add(T element, int index) {
+    	if(index < 0 || index > size) {
+    		throw new IndexOutOfBoundsException("Index: " + index + " Size: " + size);
+    	}
+    	int idx = 0;
+    	ListItem<T> curr = head.next;
+    	ListItem<T> prev = head;
+    	while(idx < index) {
+    		prev = curr;
+    		curr = curr.next;
+    		idx++;
+    	}
+    	ListItem<T> newElement = new ListItem<>(element);
+    	newElement.next = curr;
+    	prev.next = newElement;
+    	size++;
+    }
 
 
     public T remove(int index) {
